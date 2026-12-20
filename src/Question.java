@@ -1,6 +1,6 @@
 public abstract class Question{
 
-    // Encapsulation
+    // Encapsulation : private, so no other class can change them directly.
 
     private final String text;
     private final int points;
