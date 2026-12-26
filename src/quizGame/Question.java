@@ -1,3 +1,5 @@
+package quizGame;
+
 public abstract class Question{
 
     // Encapsulation
@@ -8,7 +10,7 @@ public abstract class Question{
 
     protected Question( String text,int points){
         if(text ==null || text.isBlank()){
-            throw new IllegalArgumentException("Question text cannot be empty");
+            throw new IllegalArgumentException("quizGame.Question text cannot be empty");
 
         }
         if (points <=0){
