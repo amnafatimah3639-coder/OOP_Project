@@ -1,16 +1,58 @@
 package quizGame;
 import java.util.ArrayList;
-import java.util.Comparator;  // it's used for comparing two objects so that Java knows how to sort them.
-import java.util.List; //it is an ordered collection of items, like a resizable array
+import java.util.List;
 
+// Keeps every finished attempt and shows them best-first. */
 public class Leaderboard {
 
-    private final List <Player> entries;
+    private final List<Player> entries;
 
-    public Leaderboard(List<Player> existing){  //It takes one input i.e. a list of players, called existing. In the game , these are the past scores loaded from scores.txt
-        this.entries= new ArrayList<>(existing); // It creates a new Arraylist containing a copy of everything in "Existing " and it stores it in the leaderboard's own fiels " entries" .
-
-
+    public Leaderboard(List<Player> existing) {
+        this.entries = new ArrayList<>(existing);
     }
 
+    public void add(Player p) { entries.add(p); }
+
+    public List<Player> getEntries() { return entries; }
+
+    public void display() {
+        if (entries.isEmpty()) {
+            System.out.println("No scores yet. Be the first to play!");
+            return;
+        }
+
+        // Sort a COPY so the original list keeps its order.
+        List<Player> sorted = new ArrayList<>(entries);
+
+        // Bubble sort: keep comparing neighbours and swapping them
+        // until the best player is at the front.
+        for (int i = 0; i < sorted.size() - 1; i++) {
+            for (int j = 0; j < sorted.size() - 1 - i; j++) {
+                Player a = sorted.get(j);
+                Player b = sorted.get(j + 1);
+
+                boolean swap = false;
+                if (a.getScore() < b.getScore()) {
+                    // a has a lower score, so it should move down
+                    swap = true;
+                } else if (a.getScore() == b.getScore()
+                        && a.getPercentage() < b.getPercentage()) {
+                    // same score, but a has a lower percentage, so it moves down
+                    swap = true;
+                }
+
+                if (swap) {
+                    sorted.set(j, b);
+                    sorted.set(j + 1, a);
+                }
+            }
+        }
+
+        System.out.println("\n=== LEADERBOARD ===");
+        int rank = 1;
+        for (Player p : sorted) {
+            System.out.printf("%2d. %-15s %3d / %-3d (%.0f%%)%n",
+                    rank++, p.getName(), p.getScore(), p.getMaxScore(), p.getPercentage());
+        }
+    }
 }
