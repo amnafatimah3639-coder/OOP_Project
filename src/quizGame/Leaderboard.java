@@ -49,10 +49,12 @@ public class Leaderboard {
         }
 
         System.out.println("\n=== LEADERBOARD ===");
-        int rank = 1;
-        for (Player p : sorted) {
-            System.out.printf("%2d. %-15s %3d / %-3d (%.0f%%)%n",
-                    rank++, p.getName(), p.getScore(), p.getMaxScore(), p.getPercentage());
+        for (int i = 0; i < sorted.length; i++) {
+            Player p = sorted[i];
+            int percent = (int) Math.round(p.getPercentage());
+            System.out.println((i + 1) + ". " + p.getName() + "  "
+                    + p.getScore() + " / " + p.getMaxScore()
+                    + " (" + percent + "%)");
         }
     }
 }
